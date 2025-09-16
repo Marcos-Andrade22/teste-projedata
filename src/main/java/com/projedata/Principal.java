@@ -23,5 +23,9 @@ public class Principal {
         funcionarios.add(new Funcionario("Helena", LocalDate.parse("02/09/1996", formatter), new BigDecimal("2799.93"), "Gerente"));
 
         System.out.println("Funcionários inseridos com sucesso!");
+
+        // Aqui a gente remove o funcionário João da lista
+        funcionarios.removeIf( f -> f.getNome().equalsIgnoreCase("João"));
+        System.out.println("Funcionário João removido com sucesso!");
     }
 }
