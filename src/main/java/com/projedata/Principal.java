@@ -27,17 +27,17 @@ public class Principal {
         funcionarios.add(new Funcionario("Heloísa", LocalDate.parse("24/05/2003", formatter), new BigDecimal("1606.85"), "Eletricista"));
         funcionarios.add(new Funcionario("Helena", LocalDate.parse("02/09/1996", formatter), new BigDecimal("2799.93"), "Gerente"));
 
-        System.out.println("Funcionários inseridos com sucesso!");
+        System.out.println("Funcionários inseridos com sucesso! (Requisito 3.1)");
 
         // Aqui a gente remove o funcionário João da lista (Requisito 3.2)
-        funcionarios.removeIf( f -> f.getNome().equalsIgnoreCase("João"));
-        System.out.println("Funcionário João removido com sucesso!");
+        funcionarios.removeIf(f -> f.getNome().equalsIgnoreCase("João"));
+        System.out.println("\n\nFuncionário João removido com sucesso! (Requisito 3.2)");
 
         //Imprimir todos os funcionários com todas as informações, formatando data e salário conforme especificado (Requisito 3.3)
         NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-        System.out.println("Lista de funcionários:");
+        System.out.println("\n\nLista de funcionários: (Requisito 3.3)");
 
         for (Funcionario f : funcionarios) {
             String dataFormatada = f.getDataNascimento().format(dateFormatter);
@@ -50,25 +50,26 @@ public class Principal {
 
         BigDecimal aumento = new BigDecimal("0.10");
 
-        for(Funcionario f: funcionarios){
+        for (Funcionario f : funcionarios) {
             BigDecimal novoSalario = f.getSalario().add(f.getSalario().multiply(aumento));
             f.setSalario(novoSalario);
         }
 
-        System.out.println("\nSalários atualizados com aumento de 10%");
+        System.out.println("\n\nSalários atualizados com aumento de 10% (Requisito 3.4)");
 
         //Agrupa funcionários por função em um map (requisito 3.5)
         Map<String, List<Funcionario>> funcionariosPorFuncao = funcionarios.stream()
                 .collect(Collectors.groupingBy(Funcionario::getFuncao));
 
         //Imprime os funcionários agrupados por função (requisito 3.6)
-        System.out.println("Funcionários agrupados por função:");
+        System.out.println("\n\nFuncionários agrupados por função: (requisito 3.6)");
         funcionariosPorFuncao.forEach((funcao, lista) -> {
             System.out.println("Função: " + funcao);
             lista.forEach(f -> System.out.println(" - " + f.getNome()));
         });
 
         //Imprimir funcionários com aniversário nos meses 10 e 12 (requisito 3.8)
+        System.out.println("\n\nFuncionários com aniversário nos meses 10 e 12 (requisito 3.8)");
         funcionarios.stream()
                 .filter(f -> {
                     int mes = f.getDataNascimento().getMonthValue();
@@ -87,9 +88,20 @@ public class Principal {
 
         if (maisVelho != null) {
             int idade = Period.between(maisVelho.getDataNascimento(), LocalDate.now()).getYears();
-            System.out.printf("Funcionário mais velho: %s, Idade: %d anos%n", maisVelho.getNome(), idade);
+            System.out.printf("\n\nFuncionário mais velho: %s, Idade: %d anos%n (Requisito 3.9)", maisVelho.getNome(), idade);
         }
 
+        //Imprimir a lista de funcionários por ordem alfabética (nome) (Requisito 3.10)
+        System.out.println("\n\nFuncionários em ordem alfabética: (Requisito 3.10)");
 
+        funcionarios.stream()
+                .sorted((f1, f2) -> f1.getNome().compareToIgnoreCase(f2.getNome()))
+                .forEach(f -> {
+                    System.out.printf("Nome: %s, Data Nascimento: %s, Salário: %s, Função: %s%n",
+                            f.getNome(),
+                            f.getDataNascimento().format(dateFormatter),
+                            currencyFormat.format(f.getSalario()),
+                            f.getFuncao());
+                });
     }
 }
