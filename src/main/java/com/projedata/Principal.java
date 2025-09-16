@@ -3,6 +3,7 @@ package com.projedata;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
+import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -78,5 +79,17 @@ public class Principal {
                             f.getNome(),
                             f.getDataNascimento().format(dateFormatter));
                 });
+
+        //Imprimir o funcionário com a maior idade (mostrar nome e idade) (Requisito 3.9)
+        Funcionario maisVelho = funcionarios.stream()
+                .min((f1, f2) -> f1.getDataNascimento().compareTo(f2.getDataNascimento()))
+                .orElse(null);
+
+        if (maisVelho != null) {
+            int idade = Period.between(maisVelho.getDataNascimento(), LocalDate.now()).getYears();
+            System.out.printf("Funcionário mais velho: %s, Idade: %d anos%n", maisVelho.getNome(), idade);
+        }
+
+
     }
 }
