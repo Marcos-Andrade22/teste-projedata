@@ -103,5 +103,12 @@ public class Principal {
                             currencyFormat.format(f.getSalario()),
                             f.getFuncao());
                 });
+
+        //Imprimir o total dos salários dos funcionários (requisito 3.11)
+        BigDecimal totalSalarios = funcionarios.stream()
+                .map(Funcionario::getSalario)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        System.out.println("\n\nTotal dos salários: " + currencyFormat.format(totalSalarios) + " (Requisito 3.11)");
     }
 }
