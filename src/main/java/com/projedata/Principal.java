@@ -7,6 +7,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Principal {
     public static void main(String[] args) {
@@ -53,5 +55,15 @@ public class Principal {
         }
 
         System.out.println("\nSalários atualizados com aumento de 10%");
+
+        //Agrupa funcionários por função em um map (requisito 3.5)
+        Map<String, List<Funcionario>> funcionariosPorFuncao = funcionarios.stream()
+                .collect(Collectors.groupingBy(Funcionario::getFuncao));
+
+        System.out.println("Funcionários agrupados por função:");
+        funcionariosPorFuncao.forEach((funcao, lista) -> {
+            System.out.println("Função: " + funcao);
+            lista.forEach(f -> System.out.println(" - " + f.getNome()));
+        });
     }
 }
