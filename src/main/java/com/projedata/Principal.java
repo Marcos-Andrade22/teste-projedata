@@ -1,10 +1,12 @@
 package com.projedata;
 
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Principal {
     public static void main(String[] args) {
@@ -24,8 +26,21 @@ public class Principal {
 
         System.out.println("Funcionários inseridos com sucesso!");
 
-        // Aqui a gente remove o funcionário João da lista
+        // Aqui a gente remove o funcionário João da lista (Requisito 3.2)
         funcionarios.removeIf( f -> f.getNome().equalsIgnoreCase("João"));
         System.out.println("Funcionário João removido com sucesso!");
+
+        //Imprimir todos os funcionários com todas as informações, formatando data e salário conforme especificado (Requisito 3.3)
+        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        System.out.println("Lista de funcionários:");
+
+        for (Funcionario f : funcionarios) {
+            String dataFormatada = f.getDataNascimento().format(dateFormatter);
+            String salarioFormatado = currencyFormat.format(f.getSalario());
+            System.out.printf("Nome: %s, Data Nascimento: %s, Salário: %s, Função: %s%n",
+                    f.getNome(), dataFormatada, salarioFormatado, f.getFuncao());
+        }
     }
 }
