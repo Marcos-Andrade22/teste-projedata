@@ -110,5 +110,16 @@ public class Principal {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         System.out.println("\n\nTotal dos salários: " + currencyFormat.format(totalSalarios) + " (Requisito 3.11)");
+
+        //Imprimir quantos salários mínimos ganha cada funcionário, considerando o salário mínimo de R$1212,00 (Requisito 3.12)
+        BigDecimal salarioMinimo = new BigDecimal("1212.00");
+
+        System.out.println("\n\nQuantidade de salários mínimos ganhos por funcionário: (requisito 3.12)");
+
+        for (Funcionario f : funcionarios) {
+            BigDecimal qtdeSalarios = f.getSalario().divide(salarioMinimo, 2, BigDecimal.ROUND_HALF_UP);
+            System.out.printf("Nome: %s, Salários mínimos: %s%n", f.getNome(), qtdeSalarios.toString());
+        }
+
     }
 }
