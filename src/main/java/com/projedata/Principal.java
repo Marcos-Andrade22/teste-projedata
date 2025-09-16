@@ -42,5 +42,16 @@ public class Principal {
             System.out.printf("Nome: %s, Data Nascimento: %s, Salário: %s, Função: %s%n",
                     f.getNome(), dataFormatada, salarioFormatado, f.getFuncao());
         }
+
+        // Aplicar aumento de 10% no salário de todos os funcionários (Requisito 3.4)
+
+        BigDecimal aumento = new BigDecimal("0.10");
+
+        for(Funcionario f: funcionarios){
+            BigDecimal novoSalario = f.getSalario().add(f.getSalario().multiply(aumento));
+            f.setSalario(novoSalario);
+        }
+
+        System.out.println("\nSalários atualizados com aumento de 10%");
     }
 }
