@@ -60,10 +60,23 @@ public class Principal {
         Map<String, List<Funcionario>> funcionariosPorFuncao = funcionarios.stream()
                 .collect(Collectors.groupingBy(Funcionario::getFuncao));
 
+        //Imprime os funcionários agrupados por função (requisito 3.6)
         System.out.println("Funcionários agrupados por função:");
         funcionariosPorFuncao.forEach((funcao, lista) -> {
             System.out.println("Função: " + funcao);
             lista.forEach(f -> System.out.println(" - " + f.getNome()));
         });
+
+        //Imprimir funcionários com aniversário nos meses 10 e 12 (requisito 3.8)
+        funcionarios.stream()
+                .filter(f -> {
+                    int mes = f.getDataNascimento().getMonthValue();
+                    return mes == 10 || mes == 12;
+                })
+                .forEach(f -> {
+                    System.out.printf("Nome: %s, Aniversário: %s%n",
+                            f.getNome(),
+                            f.getDataNascimento().format(dateFormatter));
+                });
     }
 }
